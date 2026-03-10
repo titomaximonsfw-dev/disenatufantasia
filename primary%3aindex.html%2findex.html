@@ -114,7 +114,6 @@
             cursor: pointer;
         }
         
-        /* NUEVO: Estilos para fecha y hora */
         .datetime-container {
             display: flex;
             gap: 10px;
@@ -131,160 +130,65 @@
             font-family: 'Montserrat', sans-serif;
             font-size: 0.85rem;
         }
-        .datetime-input:focus {
-            outline: none;
-            border-color: var(--gold);
-        }
-        .datetime-input::-webkit-calendar-picker-indicator {
-            filter: invert(1);
-            cursor: pointer;
-        }
+        .datetime-input:focus { outline: none; border-color: var(--gold); }
+        .datetime-input::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
 
-        option {
-            background: var(--card-bg);
-            color: white;
-        }
-        option:checked {
-            background: var(--gold);
-            color: black;
+        .promo-banner {
+            width: calc(100% - 40px);
+            margin: 10px 20px;
+            display: block;
+            border-radius: 12px;
+            border: 1px solid #222;
         }
 
         .acc-item { border-bottom: 1px solid #222; margin: 0 20px; }
         .acc-btn { 
-            padding: 18px 0; 
-            width: 100%; 
-            background: none; 
-            border: none; 
-            color: white; 
-            text-align: left; 
-            display: flex; 
-            justify-content: space-between; 
-            font-size: 0.85rem; 
-            font-weight: bold; 
-            text-transform: uppercase; 
-            cursor: pointer;
+            padding: 18px 0; width: 100%; background: none; border: none; color: white; text-align: left; 
+            display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: bold; 
+            text-transform: uppercase; cursor: pointer;
         }
-        .acc-btn span { 
-            color: var(--gold);
-            transition: transform 0.3s ease;
-            font-weight: bold;
-        }
-        .acc-item.active .acc-btn span {
-            transform: rotate(45deg);
-        }
+        .acc-btn span { color: var(--gold); transition: transform 0.3s ease; font-weight: bold; }
+        .acc-item.active .acc-btn span { transform: rotate(45deg); }
         .acc-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-in-out; }
         .acc-item.active .acc-content { max-height: 1000px; padding-bottom: 15px; }
+        
         .svc-row { 
             display: flex; 
             justify-content: space-between; 
             align-items: center; 
-            padding: 12px; 
+            padding: 15px 12px; 
             background: #1a1a1a; 
             margin-bottom: 5px; 
             border-radius: 8px; 
-            font-size: 0.8rem; 
             border: 1px solid transparent;
             cursor: pointer;
             transition: all 0.2s ease;
         }
-        .svc-row.selected { 
-            border-color: var(--gold); 
-            background: #1d1a10; 
-        }
-        .svc-row input[type="checkbox"] {
-            accent-color: var(--gold);
-            width: 16px;
-            height: 16px;
-            cursor: pointer;
-        }
+        .svc-info { flex: 1; padding-right: 10px; }
+        .svc-name { display: block; font-size: 0.85rem; font-weight: bold; color: white; }
+        .svc-desc { display: block; font-size: 0.7rem; color: var(--text-gray); margin-top: 4px; line-height: 1.2; font-weight: 300; }
+        .svc-row.selected { border-color: var(--gold); background: #1d1a10; }
+        .svc-row input[type="checkbox"] { accent-color: var(--gold); width: 18px; height: 18px; cursor: pointer; }
 
-        .gallery { 
-            display: flex; 
-            overflow-x: auto; 
-            gap: 10px; 
-            padding: 10px 20px;
-            scrollbar-width: thin;
-            scrollbar-color: var(--gold) #333;
-        }
-        .gallery::-webkit-scrollbar {
-            height: 5px;
-        }
-        .gallery::-webkit-scrollbar-track {
-            background: #333;
-            border-radius: 10px;
-        }
-        .gallery::-webkit-scrollbar-thumb {
-            background: var(--gold);
-            border-radius: 10px;
-        }
-        .gallery img { 
-            width: 180px; 
-            height: 260px; 
-            object-fit: cover; 
-            border-radius: 12px; 
-            flex-shrink: 0; 
-            border: 1px solid #333;
-            background-color: #151515;
-        }
+        .gallery { display: flex; overflow-x: auto; gap: 10px; padding: 10px 20px; }
+        .gallery img { width: 180px; height: 260px; object-fit: cover; border-radius: 12px; flex-shrink: 0; border: 1px solid #333; background-color: #151515; }
 
-        /* NUEVO: Estilos para el formulario de contacto */
-        .contact-form {
-            padding: 20px;
-            margin: 20px;
-            background: var(--card-bg);
-            border-radius: 15px;
-            border: 1px solid #222;
-        }
-        .form-input {
-            width: 100%;
-            padding: 15px;
-            margin-bottom: 10px;
-            background: #1a1a1a;
-            border: 1px solid #333;
-            border-radius: 10px;
-            color: white;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.9rem;
-        }
-        .form-input:focus {
-            outline: none;
-            border-color: var(--gold);
-        }
-        .form-input::placeholder {
-            color: var(--text-gray);
-        }
-        textarea.form-input {
-            resize: vertical;
-            min-height: 80px;
-        }
+        .contact-form { padding: 20px; margin: 20px; background: var(--card-bg); border-radius: 15px; border: 1px solid #222; }
+        .form-input { width: 100%; padding: 15px; margin-bottom: 10px; background: #1a1a1a; border: 1px solid #333; border-radius: 10px; color: white; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; }
+        .form-input:focus { outline: none; border-color: var(--gold); }
+        textarea.form-input { resize: vertical; min-height: 80px; }
 
         .footer-action { padding: 30px 20px; text-align: center; }
         .total-box { font-size: 1.6rem; color: var(--gold); font-weight: bold; margin-bottom: 20px; font-family: 'Playfair Display', serif; }
-        .btn-wa { 
-            width: 100%; 
-            background: var(--gold); 
-            color: black; 
-            border: none; 
-            padding: 20px; 
-            border-radius: 15px; 
-            font-weight: bold; 
-            font-size: 1rem; 
-            text-transform: uppercase; 
-            cursor: pointer; 
-            letter-spacing: 1px;
-            transition: all 0.2s ease;
-        }
-        .btn-wa:hover {
-            background: #b8960f;
-            transform: scale(1.02);
-        }
+        .btn-wa { width: 100%; background: var(--gold); color: black; border: none; padding: 20px; border-radius: 15px; font-weight: bold; font-size: 1rem; text-transform: uppercase; cursor: pointer; letter-spacing: 1px; }
+        
+        .loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 20px; margin-bottom: 10px; }
     </style>
 </head>
 <body>
 
 <div class="container">
     <h1 class="main-title">Diseña tu fantasía</h1>
-
     <div class="video-container"></div>
 
     <div class="profile-desc">
@@ -293,40 +197,57 @@
         <span class="quote">"Citas privadas bajo reserva."</span>
     </div>
 
+    <div class="section-label">MIS DATOS</div>
     <div class="data-grid">
         <div class="data-item"><span class="check-icon">✓</span><div><b>Nombre artístico:</b><span>Anahi</span></div></div>
+        <div class="data-item"><span class="check-icon">✓</span><div><b>Edad:</b><span>34 años</span></div></div>
         <div class="data-item"><span class="check-icon">✓</span><div><b>Medidas:</b><span>90 - 60 - 84</span></div></div>
         <div class="data-item"><span class="check-icon">✓</span><div><b>Estatura:</b><span>1.65 m</span></div></div>
         <div class="data-item"><span class="check-icon">✓</span><div><b>Nacionalidad:</b><span>Ecuatoriana</span></div></div>
         <div class="data-item"><span class="check-icon">✓</span><div><b>Sector:</b><span>Quito Norte - Valles</span></div></div>
     </div>
 
+    <div class="section-label">Donde será nuestro encuentro?</div>
+    <div class="loc-grid">
+        <div class="opt-btn">
+            <input type="radio" name="loc" id="loc1" value="0" checked onchange="handleLocChange()">
+            <label for="loc1">Mi lugar</label>
+        </div>
+        <div class="opt-btn">
+            <input type="radio" name="loc" id="loc2" value="20" onchange="handleLocChange()">
+            <label for="loc2">A Domicilio (+20)</label>
+        </div>
+    </div>
+    <div id="sectorContainer" style="display:none; padding: 0 20px;">
+        <input type="text" id="sectorTxt" class="form-input" placeholder="En qué barrio o sector?">
+    </div>
+
     <div class="section-label">1. Tiempo del Encuentro</div>
     <div class="time-grid">
         <div class="opt-btn"><input type="radio" name="time" id="t1" value="80" onchange="handleTimeRadioChange()"><label for="t1">1 HORA<br><b>$80</b></label></div>
-        <div class="opt-btn"><input type="radio" name="time" id="t2" value="152" onchange="handleTimeRadioChange()"><label for="t2">2 HORAS<br><b>$152</b></label></div>
-        <div class="opt-btn"><input type="radio" name="time" id="t3" value="222" onchange="handleTimeRadioChange()"><label for="t3">3 HORAS<br><b>$222</b></label></div>
+        <div class="opt-btn"><input type="radio" name="time" id="t2" value="152" onchange="handleTimeRadioChange()"><label for="t2">2h (-5%)<br><b>$152</b></label></div>
+        <div class="opt-btn"><input type="radio" name="time" id="t3" value="222" onchange="handleTimeRadioChange()"><label for="t3">3h (-7.5%)<br><b>$222</b></label></div>
     </div>
     
     <select id="hD" class="dropdown-time" onchange="handleDropdownChange()">
         <option value="0">Más opciones y descuentos...</option>
-        <option value="288">4 HORAS (-10%) - $288</option>
-        <option value="350">5 HORAS (-12.5%) - $350</option>
-        <option value="408">6 HORAS (-15%) - $408</option>
-        <option value="462">7 HORAS (-17.5%) - $462</option>
-        <option value="480">NOCHE COMPLETA (-25%) - $480</option>
+        <option value="288">4h (-10%) - $288</option>
+        <option value="350">5h (-12.5%) - $350</option>
+        <option value="408">6h (-15%) - $408</option>
+        <option value="462">7h (-17.5%) - $462</option>
+        <option value="480">Toda una noche. 8h (-25%) - $480</option>
     </select>
 
-    <!-- NUEVO: Campos de fecha y hora -->
     <div class="datetime-container">
         <input type="date" id="fecha" class="datetime-input" value="2026-03-10">
         <input type="time" id="hora" class="datetime-input" value="20:00">
     </div>
 
+    <img src="https://i.ibb.co/3mX2svHp/bannergl.png" alt="Banner Especial" class="promo-banner">
+
     <div class="section-label">2. Servicios Exclusivos</div>
     <div id="acc"></div>
 
-    <!-- NUEVO: Formulario de contacto -->
     <div class="section-label">Tus datos</div>
     <div class="contact-form">
         <input type="text" id="clienteNombre" class="form-input" placeholder="Tu nombre *" required>
@@ -336,9 +257,9 @@
 
     <div class="section-label">3. Galería Privada</div>
     <div class="gallery">
-        <img src="https://i.ibb.co/Wp0yWbxd/IMG-20250209-WA0198.jpg" alt="Anahi 1">
-        <img src="https://i.ibb.co/wZkC3PSH/txt2img-49192e0d-c2b9-48f0-a0f1-a9c7fb18bb83-1.png" alt="Anahi 2">
-        <img src="https://i.ibb.co/KxgdqqLV/txt2img-ceba3e77-02b1-4edb-99a6-42f7d68bfe50.png" alt="Anahi 3">
+        <img src="https://i.ibb.co/Wp0yWbxd/IMG-20250209-WA0198.jpg" alt="1">
+        <img src="https://i.ibb.co/wZkC3PSH/txt2img-49192e0d-c2b9-48f0-a0f1-a9c7fb18bb83-1.png" alt="2">
+        <img src="https://i.ibb.co/KxgdqqLV/txt2img-ceba3e77-02b1-4edb-99a6-42f7d68bfe50.png" alt="3">
     </div>
 
     <div class="footer-action">
@@ -350,24 +271,24 @@
 <script>
     const services = {
         "1. Calentamiento ($5 c/u)": [
-            {n:"Outfit Erótico", p:5}, 
-            {n:"Show Privado", p:5}, 
-            {n:"Tu nueva mascota", p:5}
+            {n:"Outfit Erótico", p:5, d:"Lencería fina seleccionada para encender la chispa desde el primer segundo."}, 
+            {n:"Show Privado", p:5, d:"Un baile sugerente y exclusivo diseñado solo para tus ojos."}, 
+            {n:"Tu nueva mascota", p:5, d:"Juego de roles donde la obediencia es la protagonista del encuentro."}
         ],
         "2. Travesuras ($10 c/u)": [
-            {n:"Juguetito sexual", p:10}, 
-            {n:"Rimming my ass", p:10}, 
-            {n:"Body Writing", p:10}
+            {n:"Juguetito sexual", p:10, d:"Incorporación de accesorios premium para elevar la intensidad sensorial."}, 
+            {n:"Rimming my ass", p:10, d:"Exploración detallada y placentera de tus zonas más sensibles."}, 
+            {n:"Body Writing", p:10, d:"Mensajes y sensaciones grabadas directamente sobre tu piel."}
         ],
         "3. Fetiches ($12 c/u)": [
-            {n:"HardCore BlowJob", p:12}, 
-            {n:"HardCore Sex", p:12}, 
-            {n:"Headlock", p:12}
+            {n:"HardCore BlowJob", p:12, d:"Técnicas avanzadas y profundas para una satisfacción sin precedentes."}, 
+            {n:"HardCore Sex", p:12, d:"Encuentro intenso y sin tabúes, explorando tus límites físicos."}, 
+            {n:"Headlock", p:12, d:"Dominación física suave para quienes disfrutan del control absoluto."}
         ],
         "4. Just for pervs ($15 c/u)": [
-            {n:"Tus deseos son órdenes", p:15}, 
-            {n:"Sumision", p:15}, 
-            {n:"Sin límites", p:25}
+            {n:"Tus deseos son órdenes", p:15, d:"Realización de fantasías específicas bajo mutuo acuerdo previo."}, 
+            {n:"Sumision", p:15, d:"Entrega total al control del caballero en un ambiente de confianza."}, 
+            {n:"Sin límites", p:25, d:"La experiencia definitiva de libertad y placer absoluto sin restricciones."}
         ]
     };
 
@@ -379,7 +300,10 @@
             <button class="acc-btn" onclick="toggleAccordion(this)">${category} <span>+</span></button>
             <div class="acc-content">${services[category].map(s => `
                 <div class="svc-row" onclick="toggleCheckbox(this)">
-                    <span>${s.n} (+$${s.p})</span>
+                    <div class="svc-info">
+                        <span class="svc-name">${s.n} (+$${s.p})</span>
+                        <small class="svc-desc">${s.d}</small>
+                    </div>
                     <input type="checkbox" data-p="${s.p}" data-n="${s.n}" onclick="event.stopPropagation(); calculateTotal();">
                 </div>`).join('')}</div>`;
         accordionContainer.appendChild(itemDiv);
@@ -389,9 +313,7 @@
         const parentItem = button.closest('.acc-item');
         parentItem.classList.toggle('active');
         const span = button.querySelector('span');
-        if (span) {
-            span.textContent = parentItem.classList.contains('active') ? '−' : '+';
-        }
+        if (span) span.textContent = parentItem.classList.contains('active') ? '−' : '+';
     };
 
     window.toggleCheckbox = function(row) {
@@ -401,80 +323,60 @@
         calculateTotal();
     };
 
-    window.handleTimeRadioChange = function() {
-        document.getElementById('hD').value = "0";
+    window.handleLocChange = function() {
+        const isDom = document.getElementById('loc2').checked;
+        document.getElementById('sectorContainer').style.display = isDom ? 'block' : 'none';
         calculateTotal();
     };
 
-    window.handleDropdownChange = function() {
-        document.querySelectorAll('input[name="time"]').forEach(r => r.checked = false);
-        calculateTotal();
-    };
+    window.handleTimeRadioChange = function() { document.getElementById('hD').value = "0"; calculateTotal(); };
+    window.handleDropdownChange = function() { document.querySelectorAll('input[name="time"]').forEach(r => r.checked = false); calculateTotal(); };
 
     window.calculateTotal = function() {
         let total = 0;
-
+        const locVal = document.querySelector('input[name="loc"]:checked').value;
+        total += parseInt(locVal);
         const selectedTimeRadio = document.querySelector('input[name="time"]:checked');
-        if (selectedTimeRadio) {
-            total += parseInt(selectedTimeRadio.value) || 0;
-        }
-
+        if (selectedTimeRadio) total += parseInt(selectedTimeRadio.value) || 0;
         const selectedDropdown = document.getElementById('hD');
-        if (selectedDropdown && selectedDropdown.value !== "0") {
-            total += parseInt(selectedDropdown.value) || 0;
-        }
-
+        if (selectedDropdown && selectedDropdown.value !== "0") total += parseInt(selectedDropdown.value) || 0;
+        let servicePrices = [];
         document.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => {
-            total += parseInt(cb.dataset.p) || 0;
+            servicePrices.push(parseInt(cb.dataset.p) || 0);
         });
-
+        if (servicePrices.length >= 4) {
+            let minPrice = Math.min(...servicePrices);
+            let serviceSum = servicePrices.reduce((a, b) => a + b, 0);
+            total += (serviceSum - minPrice);
+        } else {
+            total += servicePrices.reduce((a, b) => a + b, 0);
+        }
         document.getElementById('tot').innerText = `$${total}`;
     };
 
     window.send = function() {
-        // Validar campos obligatorios
         const nombre = document.getElementById('clienteNombre').value.trim();
         const telefono = document.getElementById('clienteTelefono').value.trim();
-        
-        if (!nombre || !telefono) {
-            alert('Por favor, completa tu nombre y número de teléfono');
-            return;
-        }
+        if (!nombre || !telefono) { alert('Completa tu nombre y teléfono'); return; }
 
+        const locLabel = document.getElementById('loc1').checked ? "Mi lugar" : "A Domicilio";
+        const sector = document.getElementById('sectorTxt').value.trim();
         const totalText = document.getElementById('tot').innerText;
         const fecha = document.getElementById('fecha').value;
         const hora = document.getElementById('hora').value;
         const mensaje = document.getElementById('clienteMensaje').value.trim();
         
         let selectedServices = [];
-        document.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => {
-            selectedServices.push(cb.dataset.n);
-        });
+        document.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => { selectedServices.push(cb.dataset.n); });
 
-        const serviceList = selectedServices.length > 0 ? selectedServices.join(", ") : "Ninguno (solo tiempo)";
+        const message = `*SOLICITUD DE CITA - ANAHI*%0A%0A*Nombre:* ${nombre}%0A*Contacto:* ${telefono}%0A*Fecha:* ${fecha}%0A*Hora:* ${hora}%0A*Encuentro:* ${locLabel}${sector ? ` (${sector})` : ''}%0A*Presupuesto:* ${totalText}%0A*Servicios:* ${selectedServices.join(", ") || "Base"}%0A${mensaje ? `*Mensaje:* ${mensaje}%0A` : ''}%0A*Estado:* Pendiente de confirmación`;
         
-        const phoneNumber = "5930984914173";
-        
-        const message = `*SOLICITUD DE CITA - ANAHI*%0A%0A` +
-                       `*Nombre:* ${nombre}%0A` +
-                       `*Contacto:* ${telefono}%0A` +
-                       `*Fecha:* ${fecha}%0A` +
-                       `*Hora:* ${hora}%0A` +
-                       `*Presupuesto:* ${totalText}%0A` +
-                       `*Servicios:* ${serviceList}%0A` +
-                       `${mensaje ? `*Mensaje:* ${mensaje}%0A` : ''}` +
-                       `%0A*Estado:* Pendiente de confirmación`;
-        
-        window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+        // NÚMERO ACTUALIZADO: +593984915173
+        window.open(`https://wa.me/593984915173?text=${message}`, '_blank');
     };
 
-    window.onload = function() {
-        calculateTotal();
-        
-        // Establecer fecha mínima como hoy
-        const today = new Date().toISOString().split('T')[0];
-        document.getElementById('fecha').min = today;
-    };
+    window.onload = function() { calculateTotal(); };
 </script>
 </body>
-</html>
+                                                                                                                        </html>
+    
