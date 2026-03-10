@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anahi - Diseña tu fantasía</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark-bg: #0a0a0a;
+            --card-bg: #151515;
+            --text-gray: #a0a0a0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--dark-bg); color: white; line-height: 1.6; font-family: 'Montserrat', sans-serif; padding: 10px; }
+        .container { max-width: 450px; margin: auto; background: var(--dark-bg); padding-bottom: 50px; }
+
+        .main-title { 
+            text-align: center; 
+            padding: 30px 0; 
+            font-family: 'Playfair Display', serif; 
+            font-size: 2rem; 
+            color: var(--gold);
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .video-container { 
+            width: 100%; 
+            aspect-ratio: 9/16; 
+            background: #000; 
+            overflow: hidden; 
+            border-bottom: 2px solid var(--gold);
+            background-image: url('https://i.ibb.co/sdQngC5P/IMG-20250807-WA0060.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .profile-desc { padding: 30px 20px; text-align: center; }
+        .profile-desc h2 { font-size: 1.1rem; color: var(--gold); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+        .profile-desc p { color: var(--text-gray); font-size: 0.9rem; font-weight: 300; margin-bottom: 15px; }
+        .profile-desc .quote { font-style: italic; color: white; border-top: 1px solid #222; padding-top: 10px; display: inline-block; }
+
+        .data-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 20px 15px;
+            padding: 25px 20px; 
+            background: var(--card-bg); 
+            margin: 0 15px; 
+            border-radius: 15px; 
+            border: 1px solid #222; 
+        }
+        .data-item { 
+            font-size: 0.8rem; 
+            display: flex; 
+            align-items: flex-start; 
+            line-height: 1.4;
+        }
+        .check-icon { 
+            color: var(--gold); 
+            margin-right: 8px; 
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        .data-item b { 
+            color: white; 
+            display: block; 
+            font-size: 0.7rem; 
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+        .data-item span {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+        }
+
+        .section-label { padding: 25px 20px 10px; font-size: 0.75rem; text-transform: uppercase; color: var(--gold); letter-spacing: 2px; font-weight: bold; }
+
+        .time-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 0 20px; }
+        .opt-btn input { display: none; }
+        .opt-btn label { 
+            display: block; 
+            padding: 12px 5px; 
+            background: var(--card-bg); 
+            border: 1px solid #333; 
+            border-radius: 10px; 
+            text-align: center; 
+            font-size: 0.75rem; 
+            cursor: pointer; 
+            color: var(--text-gray); 
+            transition: all 0.2s ease;
+        }
+        .opt-btn input:checked + label { 
+            border-color: var(--gold); 
+            color: var(--gold); 
+            background: #1a1505; 
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        .dropdown-time { 
+            width: calc(100% - 40px); 
+            margin: 10px 20px; 
+            padding: 15px; 
+            background: var(--card-bg); 
+            color: white; 
+            border: 1px solid #333; 
+            border-radius: 10px; 
+            outline: none; 
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        
+        /* NUEVO: Estilos para fecha y hora */
+        .datetime-container {
+            display: flex;
+            gap: 10px;
+            padding: 0 20px;
+            margin: 15px 0;
+        }
+        .datetime-input {
+            flex: 1;
+            background: var(--card-bg);
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 12px;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+        }
+        .datetime-input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        .datetime-input::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+
+        option {
+            background: var(--card-bg);
+            color: white;
+        }
+        option:checked {
+            background: var(--gold);
+            color: black;
+        }
+
+        .acc-item { border-bottom: 1px solid #222; margin: 0 20px; }
+        .acc-btn { 
+            padding: 18px 0; 
+            width: 100%; 
+            background: none; 
+            border: none; 
+            color: white; 
+            text-align: left; 
+            display: flex; 
+            justify-content: space-between; 
+            font-size: 0.85rem; 
+            font-weight: bold; 
+            text-transform: uppercase; 
+            cursor: pointer;
+        }
+        .acc-btn span { 
+            color: var(--gold);
+            transition: transform 0.3s ease;
+            font-weight: bold;
+        }
+        .acc-item.active .acc-btn span {
+            transform: rotate(45deg);
+        }
+        .acc-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-in-out; }
+        .acc-item.active .acc-content { max-height: 1000px; padding-bottom: 15px; }
+        .svc-row { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 12px; 
+            background: #1a1a1a; 
+            margin-bottom: 5px; 
+            border-radius: 8px; 
+            font-size: 0.8rem; 
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .svc-row.selected { 
+            border-color: var(--gold); 
+            background: #1d1a10; 
+        }
+        .svc-row input[type="checkbox"] {
+            accent-color: var(--gold);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .gallery { 
+            display: flex; 
+            overflow-x: auto; 
+            gap: 10px; 
+            padding: 10px 20px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--gold) #333;
+        }
+        .gallery::-webkit-scrollbar {
+            height: 5px;
+        }
+        .gallery::-webkit-scrollbar-track {
+            background: #333;
+            border-radius: 10px;
+        }
+        .gallery::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 10px;
+        }
+        .gallery img { 
+            width: 180px; 
+            height: 260px; 
+            object-fit: cover; 
+            border-radius: 12px; 
+            flex-shrink: 0; 
+            border: 1px solid #333;
+            background-color: #151515;
+        }
+
+        /* NUEVO: Estilos para el formulario de contacto */
+        .contact-form {
+            padding: 20px;
+            margin: 20px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 1px solid #222;
+        }
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        .form-input::placeholder {
+            color: var(--text-gray);
+        }
+        textarea.form-input {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .footer-action { padding: 30px 20px; text-align: center; }
+        .total-box { font-size: 1.6rem; color: var(--gold); font-weight: bold; margin-bottom: 20px; font-family: 'Playfair Display', serif; }
+        .btn-wa { 
+            width: 100%; 
+            background: var(--gold); 
+            color: black; 
+            border: none; 
+            padding: 20px; 
+            border-radius: 15px; 
+            font-weight: bold; 
+            font-size: 1rem; 
+            text-transform: uppercase; 
+            cursor: pointer; 
+            letter-spacing: 1px;
+            transition: all 0.2s ease;
+        }
+        .btn-wa:hover {
+            background: #b8960f;
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="main-title">Diseña tu fantasía</h1>
+
+    <div class="video-container"></div>
+
+    <div class="profile-desc">
+        <h2>Acompañante de alto nivel</h2>
+        <p>Cuerpo esculpido, mente abierta para tus deseos más profundos. Solo caballeros que valoran la discreción y la excelencia.</p>
+        <span class="quote">"Citas privadas bajo reserva."</span>
+    </div>
+
+    <div class="data-grid">
+        <div class="data-item"><span class="check-icon">✓</span><div><b>Nombre artístico:</b><span>Anahi</span></div></div>
+        <div class="data-item"><span class="check-icon">✓</span><div><b>Medidas:</b><span>90 - 60 - 84</span></div></div>
+        <div class="data-item"><span class="check-icon">✓</span><div><b>Estatura:</b><span>1.65 m</span></div></div>
+        <div class="data-item"><span class="check-icon">✓</span><div><b>Nacionalidad:</b><span>Ecuatoriana</span></div></div>
+        <div class="data-item"><span class="check-icon">✓</span><div><b>Sector:</b><span>Quito Norte - Valles</span></div></div>
+    </div>
+
+    <div class="section-label">1. Tiempo del Encuentro</div>
+    <div class="time-grid">
+        <div class="opt-btn"><input type="radio" name="time" id="t1" value="80" onchange="handleTimeRadioChange()"><label for="t1">1 HORA<br><b>$80</b></label></div>
+        <div class="opt-btn"><input type="radio" name="time" id="t2" value="152" onchange="handleTimeRadioChange()"><label for="t2">2 HORAS<br><b>$152</b></label></div>
+        <div class="opt-btn"><input type="radio" name="time" id="t3" value="222" onchange="handleTimeRadioChange()"><label for="t3">3 HORAS<br><b>$222</b></label></div>
+    </div>
+    
+    <select id="hD" class="dropdown-time" onchange="handleDropdownChange()">
+        <option value="0">Más opciones y descuentos...</option>
+        <option value="288">4 HORAS (-10%) - $288</option>
+        <option value="350">5 HORAS (-12.5%) - $350</option>
+        <option value="408">6 HORAS (-15%) - $408</option>
+        <option value="462">7 HORAS (-17.5%) - $462</option>
+        <option value="480">NOCHE COMPLETA (-25%) - $480</option>
+    </select>
+
+    <!-- NUEVO: Campos de fecha y hora -->
+    <div class="datetime-container">
+        <input type="date" id="fecha" class="datetime-input" value="2026-03-10">
+        <input type="time" id="hora" class="datetime-input" value="20:00">
+    </div>
+
+    <div class="section-label">2. Servicios Exclusivos</div>
+    <div id="acc"></div>
+
+    <!-- NUEVO: Formulario de contacto -->
+    <div class="section-label">Tus datos</div>
+    <div class="contact-form">
+        <input type="text" id="clienteNombre" class="form-input" placeholder="Tu nombre *" required>
+        <input type="tel" id="clienteTelefono" class="form-input" placeholder="Tu número de contacto *" required>
+        <textarea id="clienteMensaje" class="form-input" placeholder="Mensaje adicional (opcional)"></textarea>
+    </div>
+
+    <div class="section-label">3. Galería Privada</div>
+    <div class="gallery">
+        <img src="https://i.ibb.co/Wp0yWbxd/IMG-20250209-WA0198.jpg" alt="Anahi 1">
+        <img src="https://i.ibb.co/wZkC3PSH/txt2img-49192e0d-c2b9-48f0-a0f1-a9c7fb18bb83-1.png" alt="Anahi 2">
+        <img src="https://i.ibb.co/KxgdqqLV/txt2img-ceba3e77-02b1-4edb-99a6-42f7d68bfe50.png" alt="Anahi 3">
+    </div>
+
+    <div class="footer-action">
+        <div class="total-box">Presupuesto: <span id="tot">$0</span></div>
+        <button class="btn-wa" onclick="send()">SOLICITAR DISPONIBILIDAD</button>
+    </div>
+</div>
+
+<script>
+    const services = {
+        "1. Calentamiento ($5 c/u)": [
+            {n:"Outfit Erótico", p:5}, 
+            {n:"Show Privado", p:5}, 
+            {n:"Tu nueva mascota", p:5}
+        ],
+        "2. Travesuras ($10 c/u)": [
+            {n:"Juguetito sexual", p:10}, 
+            {n:"Rimming my ass", p:10}, 
+            {n:"Body Writing", p:10}
+        ],
+        "3. Fetiches ($12 c/u)": [
+            {n:"HardCore BlowJob", p:12}, 
+            {n:"HardCore Sex", p:12}, 
+            {n:"Headlock", p:12}
+        ],
+        "4. Just for pervs ($15 c/u)": [
+            {n:"Tus deseos son órdenes", p:15}, 
+            {n:"Sumision", p:15}, 
+            {n:"Sin límites", p:25}
+        ]
+    };
+
+    const accordionContainer = document.getElementById('acc');
+    Object.keys(services).forEach(category => {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'acc-item';
+        itemDiv.innerHTML = `
+            <button class="acc-btn" onclick="toggleAccordion(this)">${category} <span>+</span></button>
+            <div class="acc-content">${services[category].map(s => `
+                <div class="svc-row" onclick="toggleCheckbox(this)">
+                    <span>${s.n} (+$${s.p})</span>
+                    <input type="checkbox" data-p="${s.p}" data-n="${s.n}" onclick="event.stopPropagation(); calculateTotal();">
+                </div>`).join('')}</div>`;
+        accordionContainer.appendChild(itemDiv);
+    });
+
+    window.toggleAccordion = function(button) {
+        const parentItem = button.closest('.acc-item');
+        parentItem.classList.toggle('active');
+        const span = button.querySelector('span');
+        if (span) {
+            span.textContent = parentItem.classList.contains('active') ? '−' : '+';
+        }
+    };
+
+    window.toggleCheckbox = function(row) {
+        const checkbox = row.querySelector('input[type="checkbox"]');
+        checkbox.checked = !checkbox.checked;
+        row.classList.toggle('selected', checkbox.checked);
+        calculateTotal();
+    };
+
+    window.handleTimeRadioChange = function() {
+        document.getElementById('hD').value = "0";
+        calculateTotal();
+    };
+
+    window.handleDropdownChange = function() {
+        document.querySelectorAll('input[name="time"]').forEach(r => r.checked = false);
+        calculateTotal();
+    };
+
+    window.calculateTotal = function() {
+        let total = 0;
+
+        const selectedTimeRadio = document.querySelector('input[name="time"]:checked');
+        if (selectedTimeRadio) {
+            total += parseInt(selectedTimeRadio.value) || 0;
+        }
+
+        const selectedDropdown = document.getElementById('hD');
+        if (selectedDropdown && selectedDropdown.value !== "0") {
+            total += parseInt(selectedDropdown.value) || 0;
+        }
+
+        document.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => {
+            total += parseInt(cb.dataset.p) || 0;
+        });
+
+        document.getElementById('tot').innerText = `$${total}`;
+    };
+
+    window.send = function() {
+        // Validar campos obligatorios
+        const nombre = document.getElementById('clienteNombre').value.trim();
+        const telefono = document.getElementById('clienteTelefono').value.trim();
+        
+        if (!nombre || !telefono) {
+            alert('Por favor, completa tu nombre y número de teléfono');
+            return;
+        }
+
+        const totalText = document.getElementById('tot').innerText;
+        const fecha = document.getElementById('fecha').value;
+        const hora = document.getElementById('hora').value;
+        const mensaje = document.getElementById('clienteMensaje').value.trim();
+        
+        let selectedServices = [];
+        document.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => {
+            selectedServices.push(cb.dataset.n);
+        });
+
+        const serviceList = selectedServices.length > 0 ? selectedServices.join(", ") : "Ninguno (solo tiempo)";
+        
+        const phoneNumber = "5930984914173";
+        
+        const message = `*SOLICITUD DE CITA - ANAHI*%0A%0A` +
+                       `*Nombre:* ${nombre}%0A` +
+                       `*Contacto:* ${telefono}%0A` +
+                       `*Fecha:* ${fecha}%0A` +
+                       `*Hora:* ${hora}%0A` +
+                       `*Presupuesto:* ${totalText}%0A` +
+                       `*Servicios:* ${serviceList}%0A` +
+                       `${mensaje ? `*Mensaje:* ${mensaje}%0A` : ''}` +
+                       `%0A*Estado:* Pendiente de confirmación`;
+        
+        window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+    };
+
+    window.onload = function() {
+        calculateTotal();
+        
+        // Establecer fecha mínima como hoy
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('fecha').min = today;
+    };
+</script>
+</body>
+</html>
